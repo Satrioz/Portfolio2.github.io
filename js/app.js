@@ -3,7 +3,7 @@
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const external = 'target="_blank" rel="noopener"';
+const newTab = 'target="_blank" rel="noopener"';
 
 function shapes({ shape, colors: [, a, b] }) {
   const dot = (css) => `<div class="shape" style="${css}"></div>`;
@@ -33,8 +33,8 @@ function shapes({ shape, colors: [, a, b] }) {
 function renderProjects() {
   $("#grid").innerHTML = PROJECTS.map(
     (p) => `
-    <${p.url ? "a" : "div"} class="card" data-category="${p.category}" ${p.url ? `href="${p.url}" ${external}` : ""}>
-      <div class="thumb" style="background:${p.colors[0]}">${shapes(p)}<span class="tag">${p.category}</span></div>
+    <${p.url ? "a" : "div"} class="card" data-category="${p.category}" ${p.url ? `href="${p.url}" ${newTab}` : ""}>
+      <div class="thumb" style="background:${p.colors[0]}">${shapes(p)}${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" />` : ""}<span class="tag">${p.category}</span></div>
       <div class="meta"><h3>${p.title}</h3><span>${p.note}</span></div>
       <div class="tools">${chips(p.tools)}</div>
     </${p.url ? "a" : "div"}>`,
@@ -60,9 +60,14 @@ function renderProjects() {
   });
 }
 
-/** Foto belum ada: hapus gambar yang gagal dimuat agar inisial "SW" tampil. */
-function removeBrokenImages() {
-  $$(".ava img").forEach((img) => {
+/** Pasang foto profil. Foto yang gagal dimuat dibuang agar inisial atau hiasan tetap tampil. */
+function setupPhotos() {
+  if (PROFILE_PHOTO)
+    $(".ava").insertAdjacentHTML(
+      "beforeend",
+      `<img src="${PROFILE_PHOTO}" alt="Avatar Satrio Wibisono" />`,
+    );
+  $$(".ava img, .thumb img").forEach((img) => {
     if (img.complete && img.naturalWidth === 0) img.remove();
     else img.addEventListener("error", () => img.remove());
   });
@@ -95,7 +100,7 @@ function renderHobbies() {
     <div class="hobby">
       ${icon ? `<svg class="icon-${icon}" viewBox="0 0 64 48" fill="none" stroke="#e8481a" stroke-width="3" aria-hidden="true">${ICONS[icon]}</svg>` : ""}
       <div><b>${title}</b><span>${text}</span></div>
-      ${link.url ? `<a href="${link.url}" ${external}>${link.label} ↗</a>` : ""}
+      ${link.url ? `<a href="${link.url}" ${newTab}>${link.label} ↗</a>` : ""}
     </div>`,
   ).join("");
 }
@@ -110,49 +115,6 @@ function setupContactForm() {
     location.href = `mailto:satriowibisono354@gmail.com?subject=${encodeURIComponent("Project from " + name)}&body=${encodeURIComponent(body)}`;
     $("#thanks").classList.add("show");
   });
-}
-
-/** Menghaluskan scroll roda mouse. Sentuhan, keyboard, dan zoom tetap bawaan browser. */
-function setupSmoothScroll() {
-  let target = 0;
-  let current = 0;
-  let frame = 0;
-  const stop = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-  };
-  const step = () => {
-    current += (target - current) * 0.12;
-    const done = Math.abs(target - current) < 0.5;
-    window.scrollTo({ top: done ? target : current, behavior: "instant" });
-    frame = done ? 0 : requestAnimationFrame(step);
-  };
-  addEventListener(
-    "wheel",
-    (event) => {
-      if (
-        event.ctrlKey ||
-        event.target.closest("textarea") ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      )
-        return;
-      event.preventDefault();
-      if (!frame) target = current = scrollY;
-      const delta = event.deltaMode === 1 ? event.deltaY * 32 : event.deltaY;
-      target = Math.max(
-        0,
-        Math.min(
-          target + delta,
-          document.documentElement.scrollHeight - innerHeight,
-        ),
-      );
-      if (!frame) frame = requestAnimationFrame(step);
-    },
-    { passive: false },
-  );
-  ["mousedown", "keydown", "touchstart"].forEach((type) =>
-    addEventListener(type, stop),
-  );
 }
 
 /** Animasi muncul saat scroll dan tombol kembali ke atas. */
@@ -182,11 +144,65 @@ function setupAnimations() {
   );
 }
 
+/** Menghaluskan scroll roda mouse. Touchpad, sentuhan, keyboard, zoom, dan
+ *  area yang bisa di-scroll sendiri (filter, textarea) tetap bawaan browser. */
+function setupSmoothScroll() {
+  let target = 0;
+  let current = 0;
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  const step = () => {
+    current += (target - current) * 0.12;
+    const done = Math.abs(target - current) < 0.5;
+    window.scrollTo({ top: done ? target : current, behavior: "instant" });
+    frame = done ? 0 : requestAnimationFrame(step);
+  };
+  /** Touchpad mengirim langkah kecil atau pecahan; roda mouse langkah besar dan bulat. */
+  const isTouchpad = (e) =>
+    e.deltaMode === 0 && (!Number.isInteger(e.deltaY) || Math.abs(e.deltaY) < 50);
+  const inScrollable = (el) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      const { overflowY } = getComputedStyle(el);
+      if (/(auto|scroll)/.test(overflowY) && el.scrollHeight > el.clientHeight) return true;
+    }
+    return false;
+  };
+  addEventListener(
+    "wheel",
+    (event) => {
+      if (
+        event.ctrlKey ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        isTouchpad(event) ||
+        inScrollable(event.target)
+      )
+        return;
+      event.preventDefault();
+      if (!frame) target = current = scrollY;
+      const delta = event.deltaMode === 1 ? event.deltaY * 32 : event.deltaY;
+      target = Math.max(
+        0,
+        Math.min(target + delta, document.documentElement.scrollHeight - innerHeight),
+      );
+      if (!frame) frame = requestAnimationFrame(step);
+    },
+    { passive: false },
+  );
+  ["mousedown", "keydown", "touchstart"].forEach((type) =>
+    addEventListener(type, stop, { passive: true }),
+  );
+}
+
 $("#top").insertAdjacentHTML("afterbegin", DECOR);
+for (const [name, html] of Object.entries(ZONES))
+  $(name === "hero" ? ".hero" : "#" + name).insertAdjacentHTML("afterbegin", html);
 renderProjects();
 renderProfile();
-removeBrokenImages();
 renderHobbies();
+setupPhotos();
 setupContactForm();
 setupAnimations();
 setupSmoothScroll();
