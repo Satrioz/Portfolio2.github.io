@@ -34,8 +34,9 @@ function renderProjects() {
   $("#grid").innerHTML = PROJECTS.map(
     (p) => `
     <${p.url ? "a" : "div"} class="card" data-category="${p.category}" ${p.url ? `href="${p.url}" ${newTab}` : ""}>
-      <div class="thumb" style="background:${p.colors[0]}">${shapes(p)}${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" />` : ""}<span class="tag">${p.category}</span></div>
+      <div class="thumb" style="background:${p.colors[0]}">${shapes(p)}${p.image ? `<img src="${p.image}" alt="${p.title}" style="object-position:${p.imagePosition || "center"}" loading="lazy" decoding="async" />` : ""}<span class="tag">${p.category}</span></div>
       <div class="meta"><h3>${p.title}</h3><span>${p.note}</span></div>
+      ${p.description ? `<p class="desc">${p.description}</p>` : ""}
       <div class="tools">${chips(p.tools)}</div>
     </${p.url ? "a" : "div"}>`,
   ).join("");
@@ -105,15 +106,47 @@ function renderHobbies() {
   ).join("");
 }
 
+/** Mengirim pesan lewat FormSubmit (formsubmit.co) karena GitHub Pages tidak
+ *  punya server. Kiriman pertama harus diaktifkan lewat email dari FormSubmit. */
 function setupContactForm() {
-  $("#contactForm").addEventListener("submit", (event) => {
+  const to = "satriowibisono354@gmail.com";
+  $("#contactForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.target;
     if (!form.reportValidity()) return;
+    const button = form.querySelector("button");
+    if (button.disabled) return;
     const { name, email, message } = Object.fromEntries(new FormData(form));
-    const body = `${message}\n\n${name} (${email})`;
-    location.href = `mailto:satriowibisono354@gmail.com?subject=${encodeURIComponent("Project from " + name)}&body=${encodeURIComponent(body)}`;
-    $("#thanks").classList.add("show");
+    const subject = `Project from ${name}`;
+    const label = button.textContent;
+
+    $("#thanks").classList.remove("show");
+    $("#sendError").classList.remove("show");
+    button.disabled = true;
+    button.textContent = "Sending...";
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, message, _subject: subject }),
+      });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || `HTTP ${response.status}`);
+      }
+      form.reset();
+      $("#thanks").textContent = "Thanks! Your message has been sent.";
+      $("#thanks").classList.add("show");
+    } catch (error) {
+      console.error("Pesan gagal dikirim:", error);
+      const body = `${message}\n\n${name} (${email})`;
+      $("#mailtoLink").href =
+        `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $("#sendError").classList.add("show");
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
   });
 }
 

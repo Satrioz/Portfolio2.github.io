@@ -99,6 +99,7 @@ a.card:hover .thumb { transform: translateY(-4px); }
 .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
 .meta h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
 .meta span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.card .desc { margin-top: 6px; font-size: 15px; color: var(--muted); }
 
 /* Lencana bahasa/tool */
 .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -173,6 +174,7 @@ form .btn { justify-content: center; height: 52px; background: #fff; color: var(
 form .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
 .thanks { display: none; padding: 16px 0; font-size: 18px; color: var(--accent-soft); }
 .thanks.show { display: block; }
+.thanks a { text-decoration: underline; }
 
 footer {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px;
@@ -240,6 +242,7 @@ footer {
   .contact { padding: 56px 32px; }
   /* Ruang untuk hiasan agar tidak menimpa judul */
   #work, #about { padding-top: 124px; }
+  #about { padding-bottom: 124px; }
 }
 
 @media (max-width: 600px) {
@@ -256,6 +259,7 @@ footer {
 
   section { padding: 56px 0; }
   #work, #about { padding-top: 112px; }
+  #about { padding-bottom: 116px; }
   .head { margin-bottom: 28px; }
   .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
   .filters button { flex: none; }

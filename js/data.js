@@ -1,10 +1,13 @@
 const PROFILE_PHOTO = "img/profile.jpg";
 
+/** description: teks di bawah judul kartu. Kalau kosong, tidak ditampilkan. */
 const PROJECTS = [
   {
     title: "Yanti Store",
     category: "Web",
     note: "In Development",
+    description:
+      "An online store for shoppers in rural Sidorejo, Lampung Timur. Browse and buy without logging in.",
     tools: ["JavaScript", "Go", "SQLite", "HTML", "CSS"],
     image: "",
     url: "https://github.com/Satrioz/yanti-store",
@@ -12,9 +15,10 @@ const PROJECTS = [
     colors: ["#e8e4da", "#c9b79c", "#e8481a"],
   },
   {
-    title: "Sistem Gudang AME",
+    title: "Sistem Gudang",
     category: "System",
-    note: "In development",
+    note: "not yet developed",
+    description: "",
     tools: ["Go", "PostgreSQL"],
     image: "",
     url: "",
@@ -24,7 +28,8 @@ const PROJECTS = [
   {
     title: "Doc Reducer",
     category: "Tool",
-    note: "In development",
+    note: "Still thinking about it",
+    description: "",
     tools: [],
     image: "",
     url: "",
@@ -34,10 +39,13 @@ const PROJECTS = [
   {
     title: "Gacha Makanan",
     category: "Games",
-    note: "In development",
+    note: "Version 0.2",
+    description:
+      "A simple games for people who can't decide what to eat. Gacha it and get a random place to eat near you.",
     tools: ["HTML", "CSS", "JavaScript", "Go"],
-    image: "",
-    url: "https://github.com/Satrioz/gachamakanan",
+    image: "img/gachamakan.png",
+    imagePosition: "50% 45.6%",
+    url: "https://gachamakanan.fly.dev/",
     shape: "arc",
     colors: ["#ebebe8", "#e8481a", "#111111"],
   },
@@ -48,25 +56,25 @@ const HOBBIES = [
   {
     title: "Music",
     icon: "wave",
-    text: "",
+    text: "lot of Indie, Jpop, Jrock, Rock, Metalcore, Shoegaze, and more",
     link: { label: "Playlist", url: "" },
   },
   {
     title: "Games",
     icon: "game",
-    text: "",
+    text: "RPG, Roguelike, Rhythm Games, and more",
     link: { label: "Steam", url: "https://steamcommunity.com/id/satoriosz/" },
   },
   {
     title: "Anime",
     icon: "play",
-    text: "",
+    text: "Enjoying SOL, Seinen and more",
     link: { label: "", url: "" },
   },
   {
     title: "Fragrance",
     icon: "bottle",
-    text: "",
+    text: "NGL i just have middle east fragrance, it's kinda dupe but i love it",
     link: { label: "Fragrantica", url: "" },
   },
 ];
@@ -150,18 +158,27 @@ const EXPERIENCE = [
 ];
 
 const EDUCATION = [
-  { title: "Informatics", place: "Universitas AMIKOM Yogyakarta", tools: [] },
+  {
+    title: "Informatics Degree",
+    place: "Universitas AMIKOM Yogyakarta",
+    tools: [],
+  },
 ];
 
 const SKILLS = [
   {
-    title: "Data analysis",
-    text: "Spreadsheets, reconciliation, reporting",
-    tools: ["Excel"],
+    title: "Data analysis - Administration",
+    text: "Spreadsheets, office and reporting",
+    tools: ["Excel", "Pandas", "Jupyter", "Google Sheets"],
   },
   {
-    title: "Full-stack",
-    text: "Web apps with a Go backend",
-    tools: ["JavaScript", "Go", "PostgreSQL", "HTML", "CSS"],
+    title: "Full stack",
+    text: "Web App, utilites, games. still learning!!!",
+    tools: ["JavaScript", "Go", "SQLite", "HTML", "CSS", "Python"],
+  },
+  {
+    title: "Tools",
+    text: "Tools for development, design, and collaboration",
+    tools: ["Git", "GitHub", "Docker", "VS Code", "Postman", "Canva"],
   },
 ];
