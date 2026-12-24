@@ -1,19 +1,11 @@
-/** Konten yang sering diubah. Cukup edit file ini. */
-
-/** Foto profil di pojok kiri atas, misalnya "img/profile.jpg". Kosong = inisial "SW". */
 const PROFILE_PHOTO = "img/profile.jpg";
 
-/** category otomatis jadi tombol filter. url boleh dikosongkan.
- *  image: foto/screenshot proyek, misalnya "img/projects/yanti-store.jpg" (rasio 4:3).
- *         Kosong = pakai hiasan shape dan colors di bawahnya.
- *  shape: "circle" | "bars" | "arc"
- *  colors: [latar, warna 1, warna 2] */
 const PROJECTS = [
   {
     title: "Yanti Store",
     category: "Web",
-    note: "Vanilla JS + Go",
-    tools: ["JavaScript", "Go"],
+    note: "In Development",
+    tools: ["JavaScript", "Go", "SQLite", "HTML", "CSS"],
     image: "",
     url: "https://github.com/Satrioz/yanti-store",
     shape: "circle",
