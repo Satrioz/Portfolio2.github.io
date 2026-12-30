@@ -42,6 +42,8 @@ function renderProjects() {
   ).join("");
 
   const categories = ["All", ...new Set(PROJECTS.map((p) => p.category))];
+  // Filter baru berguna kalau ada kategori yang berisi lebih dari satu project.
+  if (categories.length > PROJECTS.length) return;
   const filters = $(".filters");
   filters.innerHTML = categories
     .map(
