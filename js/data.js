@@ -153,6 +153,7 @@ const TOOLS = {
   Linux: ["Lx", "#fcc624", "#111"],
   "VS Code": ["VS", "#007acc", "#fff"],
   Postman: ["PM", "#ff6c37", "#fff"],
+  Herdr: ["Hd", "#303438", "#f4f1e9"],
 
   // Desain
   Figma: ["Fg", "#f24e1e", "#fff"],
@@ -193,6 +194,6 @@ const SKILLS = [
   {
     title: "Tools",
     text: "Tools for development, design, and collaboration",
-    tools: ["Git", "GitHub", "Docker", "VS Code", "Postman", "Canva"],
+    tools: ["Git", "GitHub", "Docker", "VS Code", "Herdr", "Postman", "Canva"],
   },
 ];
