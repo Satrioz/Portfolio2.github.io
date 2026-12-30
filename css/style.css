@@ -118,10 +118,8 @@ a.card:hover .thumb { transform: translateY(-4px); }
    ========================================================= */
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
 .about p { font-size: 20px; line-height: 1.6; color: #2a2a28; }
-.about p + p { margin-top: 20px; font-size: 17px; color: var(--muted); }
+.about p + p { margin-top: 20px; }
 .about h2.sec { font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.6; margin-bottom: 20px; }
-.about .statement { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.03em; line-height: 1.1; font-weight: 700; color: var(--ink); margin-bottom: 32px; }
-.about .statement + p { margin-top: 0; font-size: 20px; color: #2a2a28; }
 .about h3, .block h3, .outside h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 16px; }
 .about h3.gap { margin-top: 40px; }
 
@@ -267,7 +265,7 @@ footer {
   .thumb { padding: 18px; }
 
   .about { gap: 32px; }
-  .about p, .about .statement + p { font-size: 18px; }
+  .about p { font-size: 18px; }
   .block { margin-top: 40px; }
   .skill { padding: 18px; }
   .outside { margin-top: 48px; }
