@@ -9,7 +9,7 @@ const PROJECTS = [
     description:
       "An online store for shoppers in rural Sidorejo, Lampung Timur. Browse and buy without logging in.",
     tools: ["JavaScript", "Go", "SQLite", "HTML", "CSS"],
-    image: "",
+    image: "img/yanti-store.webp",
     url: "https://github.com/Satrioz/yanti-store",
     shape: "circle",
     colors: ["#e8e4da", "#c9b79c", "#e8481a"],
