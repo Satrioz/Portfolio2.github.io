@@ -50,6 +50,18 @@ const PROJECTS = [
     shape: "arc",
     colors: ["#ebebe8", "#e8481a", "#111111"],
   },
+  {
+    title: "Campaign Response Prediction",
+    category: "Data",
+    note: "2023",
+    description:
+      "Cleaned data on 2,240 customers, then trained models to predict who will respond to a marketing campaign.",
+    tools: ["Python", "Pandas", "Jupyter", "scikit-learn"],
+    image: "img/customer-segment.png",
+    url: "https://github.com/Satrioz/Customer-Segment",
+    shape: "bars",
+    colors: ["#e4e6ea", "#111111", "#8a94a6"],
+  },
 ];
 
 /** Tampil sebagai baris ringkas di bagian About. link.url boleh dikosongkan. */
@@ -132,6 +144,7 @@ const TOOLS = {
   Tableau: ["Tb", "#e97627", "#fff"],
   Pandas: ["Pd", "#150458", "#fff"],
   Jupyter: ["Jp", "#f37626", "#fff"],
+  "scikit-learn": ["SK", "#f7931e", "#111"],
 
   // Tools & devops
   Git: ["Git", "#f05032", "#fff"],
