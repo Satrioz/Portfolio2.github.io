@@ -46,7 +46,7 @@ const PROJECTS = [
     tools: ["HTML", "CSS", "JavaScript", "Go"],
     image: "img/gachamakan.webp",
     imagePosition: "50% 45.6%",
-    url: "https://gachamakanan.fly.dev/",
+    url: "https://satrioz.github.io/gachamakanan/",
     shape: "arc",
     colors: ["#ebebe8", "#e8481a", "#111111"],
   },
